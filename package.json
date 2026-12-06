@@ -1,0 +1,51 @@
+{
+  "name": "@adamblansett/env-guard-mcp",
+  "version": "1.0.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Zero-dependency CLI and stdio MCP server that audits .env files, .gitignore coverage, NEXT_PUBLIC/VITE client leaks, weak auth secrets, leaked tokens, and generates clean .env.example templates without ever exposing raw secret values.",
+  "type": "module",
+  "main": "./src/scanner.mjs",
+  "bin": {
+    "env-guard": "bin/cli.mjs",
+    "env-guard-mcp": "bin/mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "smithery.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/cli.mjs",
+    "mcp": "node bin/mcp.mjs",
+    "check": "node --check bin/cli.mjs && node --check bin/mcp.mjs && node --check src/scanner.mjs && node --check src/formatters.mjs && node --check src/mcp.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adamblansett/env-guard-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "env",
+    "dotenv",
+    "secrets",
+    "security",
+    "nextjs",
+    "vite",
+    "cli"
+  ],
+  "author": {
+    "name": "Adam Blansett",
+    "url": "https://adamblansett.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/adamblansett/env-guard-mcp",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
